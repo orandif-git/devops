@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "name": "Work Item Approvals",
   "publisher": "ORANDIF",
-  "public": true,
+  "public": false,
   "galleryFlags": [
     "Preview"
   ],

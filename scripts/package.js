@@ -10,7 +10,8 @@ const { nextVersion } = require('./versions');
 const TARGETS = {
   main: { manifest: 'vss-extension.json', dev: 'vss-extension.dev.json', build: 'build', buildDev: 'build:dev' },
   planner: { manifest: 'planner/vss-extension.json', dev: 'planner/vss-extension.dev.json', build: 'build:planner', buildDev: 'build:planner:dev' },
-  approvals: { manifest: 'approvals/vss-extension.json', dev: 'approvals/vss-extension.dev.json', build: 'build:approvals', buildDev: 'build:approvals:dev' },
+  // root: tfx reads every path of the manifest (icon, overview, license, dist) relative to this folder
+  approvals: { manifest: 'approvals/vss-extension.json', dev: 'approvals/vss-extension.dev.json', build: 'build:approvals', buildDev: 'build:approvals:dev', root: 'approvals' },
 };
 const name = process.argv[2];
 const dev = process.argv.includes('--dev');
@@ -33,7 +34,10 @@ fs.writeFileSync(overridesFile, JSON.stringify(overrides, null, 2));
 console.log(`Packaging ${key}: ${manifest.version} (manifest) -> ${version}`);
 const run = cmd => execSync(cmd, { stdio: 'inherit' });
 run(`npm run ${dev ? t.buildDev : t.build}`);
-run(`npx --no-install tfx extension create --manifest-globs ${t.manifest} --overrides-file ${overridesFile} --output-path out`);
+const create = t.root
+  ? `npx --no-install tfx extension create --root ${t.root} --manifest-globs ${path.relative(t.root, t.manifest)} --overrides-file ${path.resolve(overridesFile)} --output-path ${path.resolve('out')}`
+  : `npx --no-install tfx extension create --manifest-globs ${t.manifest} --overrides-file ${overridesFile} --output-path out`;
+run(create);
 state[key] = version;                               // remembered only after the package was made
 fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
 console.log(`Done: ${overrides.id || manifest.id} ${version} -> out/`);
