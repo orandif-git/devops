@@ -33,7 +33,7 @@ npm run package:all          # both extensions
 Plan: `docs/resource-planner-build-plan.md`.
 
 ## Work Item Approvals (third extension, in `approvals/`)
-A separate extension (id `workitem-approvals`) that requires sign-off before a work item moves to a state, on any work item type. Marketplace text: `approvals/overview.md`.
+A separate extension (publisher `ORANDIF`, id `workitem-approvals`) that requires sign-off before a work item moves to a state, on any work item type. Marketplace text: `approvals/overview.md`.
 - `approvals/src/core` – pure logic: rules, approval status (any 1 / all / at least N, rejections, "ask again after an edit"), the blocking check, tags and Discussion comments. Unit tested (`tests/approvals-core.test.ts`).
 - `approvals/src/group` – the **Approvals** section on the work item form (Request approval, Approve, Reject, Cancel).
 - `approvals/src/observer` – invisible; blocks saving a move into a state that needs an approval that is not there.
@@ -43,7 +43,7 @@ A separate extension (id `workitem-approvals`) that requires sign-off before a w
 Notifications use @mentions in the work item's Discussion, so Azure DevOps sends the emails and no server is needed. `tests/approvals-flow.dom.test.tsx` runs the whole flow on the real pages against a fake Azure DevOps.
 ```
 npm run build:approvals        # -> approvals/dist
-npm run package:approvals      # -> out/amanullah-ado.workitem-approvals-<version>.vsix
+npm run package:approvals      # -> out/ORANDIF.workitem-approvals-<version>.vsix
 npm run package:approvals:dev  # private dev copy (approvals/vss-extension.dev.json)
 ```
 
