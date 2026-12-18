@@ -1,0 +1,114 @@
+{
+  "manifestVersion": 1,
+  "id": "workitem-approvals",
+  "version": "1.0.0",
+  "name": "Work Item Approvals",
+  "publisher": "amanullah-ado",
+  "public": true,
+  "galleryFlags": [
+    "Preview"
+  ],
+  "description": "Require sign-off before a work item moves forward, on any type: Epic, Feature, Story, Task, Bug. Approvals panel, blocked saves, @mention emails and My Approvals.",
+  "categories": [
+    "Azure Boards"
+  ],
+  "tags": [
+    "approval",
+    "approvals",
+    "sign-off",
+    "workflow",
+    "gate",
+    "state transition",
+    "work item",
+    "compliance",
+    "audit"
+  ],
+  "targets": [
+    {
+      "id": "Microsoft.VisualStudio.Services"
+    },
+    {
+      "id": "Microsoft.TeamFoundation.Server",
+      "version": "[18.0,)"
+    }
+  ],
+  "icons": {
+    "default": "images/approvals-icon.png"
+  },
+  "content": {
+    "details": {
+      "path": "overview.md"
+    },
+    "license": {
+      "path": "LICENSE"
+    }
+  },
+  "scopes": [
+    "vso.work_write",
+    "vso.project"
+  ],
+  "files": [
+    {
+      "path": "dist",
+      "addressable": true,
+      "packagePath": "dist"
+    },
+    {
+      "path": "images",
+      "addressable": true,
+      "packagePath": "images"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "approvals-group",
+      "type": "ms.vss-work-web.work-item-form-group",
+      "description": "The Approvals section on the work item form: who must approve, Request approval, Approve and Reject.",
+      "targets": [
+        "ms.vss-work-web.work-item-form"
+      ],
+      "properties": {
+        "name": "Approvals",
+        "uri": "dist/group/index.html",
+        "height": 220
+      }
+    },
+    {
+      "id": "approvals-observer",
+      "type": "ms.vss-work-web.work-item-notifications",
+      "description": "Blocks saving a state change that needs an approval that is not there yet.",
+      "targets": [
+        "ms.vss-work-web.work-item-form"
+      ],
+      "properties": {
+        "uri": "dist/observer/index.html"
+      }
+    },
+    {
+      "id": "my-approvals-hub",
+      "type": "ms.vss-web.hub",
+      "description": "My Approvals: what waits for me, what I requested and what I decided.",
+      "targets": [
+        "ms.vss-work-web.work-hub-group"
+      ],
+      "properties": {
+        "name": "My Approvals",
+        "order": 70,
+        "uri": "dist/hub/index.html"
+      }
+    },
+    {
+      "id": "approvals-settings",
+      "type": "ms.vss-web.hub",
+      "description": "Approval rules: which work item type, which state, who approves and how many must.",
+      "targets": [
+        "ms.vss-web.project-admin-hub-group"
+      ],
+      "properties": {
+        "name": "Approvals",
+        "order": 2,
+        "uri": "dist/settings/index.html"
+      }
+    }
+  ]
+}

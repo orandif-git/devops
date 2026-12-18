@@ -1,5 +1,5 @@
 // Build and package an extension with a fresh version number, without touching any tracked file.
-//   node scripts/package.js main|planner [--dev]
+//   node scripts/package.js main|planner|approvals [--dev]
 // The version is one patch above the higher of the manifest's version and the last one built on this machine (.build/versions.json).
 // A development package (--dev) uses the -dev id and name and keeps its own counter.
 const fs = require('fs');
@@ -10,11 +10,12 @@ const { nextVersion } = require('./versions');
 const TARGETS = {
   main: { manifest: 'vss-extension.json', dev: 'vss-extension.dev.json', build: 'build', buildDev: 'build:dev' },
   planner: { manifest: 'planner/vss-extension.json', dev: 'planner/vss-extension.dev.json', build: 'build:planner', buildDev: 'build:planner:dev' },
+  approvals: { manifest: 'approvals/vss-extension.json', dev: 'approvals/vss-extension.dev.json', build: 'build:approvals', buildDev: 'build:approvals:dev' },
 };
 const name = process.argv[2];
 const dev = process.argv.includes('--dev');
 const t = TARGETS[name];
-if (!t) { console.error('Usage: node scripts/package.js main|planner [--dev]'); process.exit(1); }
+if (!t) { console.error('Usage: node scripts/package.js main|planner|approvals [--dev]'); process.exit(1); }
 
 const dir = '.build';
 const stateFile = path.join(dir, 'versions.json');

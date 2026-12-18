@@ -14,7 +14,11 @@
     "build:planner:dev": "webpack --config planner/webpack.config.js --mode development",
     "package:planner": "node scripts/package.js planner",
     "package:planner:dev": "node scripts/package.js planner --dev",
-    "package:all": "npm run package && npm run package:planner"
+    "build:approvals": "webpack --config approvals/webpack.config.js --mode production",
+    "build:approvals:dev": "webpack --config approvals/webpack.config.js --mode development",
+    "package:approvals": "node scripts/package.js approvals",
+    "package:approvals:dev": "node scripts/package.js approvals --dev",
+    "package:all": "npm run package && npm run package:planner && npm run package:approvals"
   },
   "dependencies": {
     "azure-devops-extension-api": "^4.270.0",

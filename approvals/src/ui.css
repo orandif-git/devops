@@ -1,0 +1,59 @@
+/* Work Item Approvals: a light look that matches Azure DevOps (Segoe UI, its blues and greys). */
+html, body { margin: 0; padding: 0; }
+body { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; font-size: 14px; color: #201f1e; background: transparent; }
+* { box-sizing: border-box; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; }
+h2 { font-size: 14px; font-weight: 600; margin: 0; }
+button, input, select, textarea { font: inherit; }
+.muted { color: #605e5c; }
+.small { font-size: 12px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 4px; }
+.grow { flex: 1; min-width: 0; }
+.lbl { font-size: 12px; font-weight: 600; color: #605e5c; }
+
+.btn { min-height: 32px; padding: 0 12px; border-radius: 4px; border: 1px solid #8a8886; background: #fff; color: #201f1e; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover:not(:disabled) { background: #f3f2f1; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.pri { background: #0078d4; border-color: #0078d4; color: #fff; }
+.btn.pri:hover:not(:disabled) { background: #106ebe; }
+.btn.ok { background: #107c10; border-color: #107c10; color: #fff; }
+.btn.ok:hover:not(:disabled) { background: #0b5a0b; }
+.btn.bad { color: #a4262c; border-color: #a4262c; }
+.btn.link { border: 0; background: none; color: #005a9e; padding: 0; min-height: 0; text-align: left; }
+.btn.link:hover:not(:disabled) { background: none; text-decoration: underline; }
+.btn.seg[aria-pressed="true"] { border-color: #0078d4; background: #eff6fc; color: #004578; font-weight: 600; }
+
+.inp { min-height: 32px; padding: 0 8px; border: 1px solid #8a8886; border-radius: 4px; background: #fff; color: #201f1e; width: 100%; }
+textarea.inp { padding: 6px 8px; resize: vertical; }
+.inp:focus, .btn:focus-visible { outline: 2px solid #0078d4; outline-offset: 1px; }
+
+.chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; white-space: nowrap; background: #f3f2f1; color: #3b3a39; }
+.chip.pending, .chip.waiting, .chip.changed { background: #fff4ce; color: #7a4d00; }
+.chip.approved { background: #dff6dd; color: #0b5a0b; }
+.chip.rejected { background: #fde7e9; color: #a4262c; }
+.avatar { flex: none; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+.msg { padding: 8px 12px; border-radius: 4px; font-size: 13px; line-height: 1.45; }
+.msg.err { background: #fde7e9; color: #a4262c; }
+.msg.ok { background: #dff6dd; color: #0b5a0b; }
+.msg.info { background: #eff6fc; color: #004578; }
+.msg.warn { background: #fff4ce; color: #5c3c00; }
+
+.card { background: #fff; border: 1px solid #edebe9; border-radius: 6px; }
+table.list { width: 100%; border-collapse: collapse; }
+table.list th { text-align: left; font-size: 12px; font-weight: 600; color: #605e5c; padding: 8px 12px; }
+table.list td { padding: 8px 12px; border-top: 1px solid #edebe9; vertical-align: middle; }
+.tabs { display: flex; gap: 20px; border-bottom: 1px solid #edebe9; }
+.tab { min-height: 38px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; background: none; color: #605e5c; cursor: pointer; }
+.tab[aria-selected="true"] { color: #201f1e; font-weight: 600; border-bottom-color: #0078d4; }
+.switch { width: 40px; height: 22px; border-radius: 11px; border: 1px solid #8a8886; background: #fff; position: relative; cursor: pointer; padding: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #605e5c; }
+.switch[aria-checked="true"] { background: #0078d4; border-color: #0078d4; }
+.switch[aria-checked="true"]::after { left: 21px; background: #fff; }
+.pill { display: inline-flex; align-items: center; gap: 2px; background: #eff6fc; color: #004578; border-radius: 14px; padding: 1px 2px 1px 10px; font-size: 13px; }
+.pill button { border: 0; background: none; color: #004578; cursor: pointer; width: 24px; height: 24px; border-radius: 50%; }
+.pill button:hover { background: #c7e0f4; }
+.menu { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin-top: 2px; background: #fff; border: 1px solid #c8c6c4; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.12); max-height: 240px; overflow: auto; }
+.menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 10px; cursor: pointer; }
+.menu button:hover, .menu button:focus { background: #f3f2f1; }
