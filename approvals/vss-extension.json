@@ -5,9 +5,6 @@
   "name": "Work Item Approvals",
   "publisher": "ORANDIF",
   "public": false,
-  "galleryFlags": [
-    "Preview"
-  ],
   "description": "Require sign-off before a work item moves forward, on any type: Epic, Feature, Story, Task, Bug. Approvals panel, blocked saves, @mention emails and My Approvals.",
   "categories": [
     "Azure Boards"
